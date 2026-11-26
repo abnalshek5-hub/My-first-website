@@ -2,28 +2,68 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نظام الوفاء</title>
 <style>
-body{font-family:sans-serif;background:white;color:black;text-align:center;padding:20px}
-.card{background:white;color:#111;border-radius:20px;padding:20px;max-width:400px;margin:auto}
-button{background:#f59e0b;border:none;padding:12px 20px;border-radius:12px;font-size:18px;font-weight:bold;width:100%;margin-top:10px}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-top:10px}
+body{font-family:Arial; background:#f5f5f5; margin:0; padding:20px; text-align:center;}
+h1{color:#333; margin-bottom:5px;}
+p{color:#777;}
+.card{background:white; padding:25px; border-radius:15px; max-width:400px; margin:20px auto; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+input{width:90%; padding:12px; border:1px solid #ddd; border-radius:10px; margin:10px 0; font-size:16px; text-align:center;}
+.points{font-size:50px; font-weight:bold; color:#333; margin:10px 0;}
+button{border:none; padding:12px 18px; border-radius:10px; font-size:16px; cursor:pointer; margin:5px; color:white;}
+.b1{background:#22c55e;} .b2{background:#3b82f6;} .b3{background:#a855f7;} .reset{background:#ef4444;}
+.list{background:white; padding:20px; border-radius:15px; max-width:400px; margin:20px auto; box-shadow:0 2px 10px rgba(0,0,0,0.1); text-align:right;}
+.item{display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #eee;}
+.footer{margin-top:30px; color:#666; font-size:14px; border-top:1px solid #ddd; padding-top:15px;}
 </style>
 </head>
 <body>
-<h1>⭐ نظام الوفاء</h1>
-<p>اجمع نقاطك واربح جوائز!</p>
+
+<h1>نظام الوفاء</h1>
+<p>سجل نقاطك واكسب مع كل زيارة</p>
+
 <div class="card">
-<h2>سجل نقاطك</h2>
-<input id="name" placeholder="اسم العميل">
-<input id="phone" placeholder="رقم الجوال">
-<button onclick="add()">➕ اضافة 10 نقاط</button>
-<h3 id="result">نقاطك: 0</h3>
+  <h3>تسجيل عميل جديد</h3>
+  <input id="name" placeholder="اسم العميل">
+  <div class="points"><span id="pts">0</span> نقطة</div>
+  <button class="b1" onclick="add(10)">+ 10 نقاط</button>
+  <button class="b2" onclick="add(25)">+ 25 نقطة</button>
+  <button class="b3" onclick="add(50)">+ 50 نقطة</button>
+  <br><br>
+  <button class="b1" style="background:#22c55e; width:90%;" onclick="save()">تسجيل العميل</button>
+  <button class="reset" style="width:90%;" onclick="reset()">تصفير النقاط</button>
 </div>
+
+<div class="list">
+  <h3>قائمة العملاء</h3>
+  <div id="customers"></div>
+</div>
+
+<div class="footer">
+  <p>المطور: عصام عبدالله</p>
+  <p>للتواصل: 772794350</p>
+</div>
+
 <script>
-let points=0;
-function add(){points+=10;document.getElementById('result').innerText='نقاطك: '+points+' 🎉'}
+let points = 0;
+let customers = JSON.parse(localStorage.getItem('customers') || '[]');
+function add(n){ points+=n; document.getElementById('pts').innerText=points; }
+function reset(){ points=0; document.getElementById('pts').innerText=0; }
+function save(){
+  let name = document.getElementById('name').value;
+  if(!name){ alert('اكتب اسم العميل'); return; }
+  customers.push({name:name, pts:points});
+  localStorage.setItem('customers', JSON.stringify(customers));
+  show(); points=0; document.getElementById('pts').innerText=0; document.getElementById('name').value='';
+}
+function show(){
+  let h='';
+  if(customers.length==0) h='لم يتم تسجيل أي عميل بعد';
+  customers.forEach(c=>{ h+=`<div class="item"><span>${c.name}</span><b>${c.pts} نقطة</b></div>`; });
+  document.getElementById('customers').innerHTML=h;
+}
+show();
 </script>
 </body>
 </html>
